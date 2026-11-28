@@ -1,18 +1,14 @@
 <!DOCTYPE html>
 
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Advanced AI Content Detector</title>
-    <meta
-        content="A sophisticated tool to analyze text for AI-generated content patterns, providing detailed infographic results. For demonstration and entertainment purposes."
-        name="description" />
-    <meta content="AI detector, plagiarism checker, content analysis, AI writing, text analysis, Yasin Ullah"
-        name="keywords" />
-    <meta content="Yasin Ullah, Pakistan" name="author" />
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced AI Content Detector</title>
+<meta content="A sophisticated tool to analyze text for AI-generated content patterns, providing detailed infographic results. For demonstration and entertainment purposes." name="description"/>
+<meta content="AI detector, plagiarism checker, content analysis, AI writing, text analysis, Yasin Ullah" name="keywords"/>
+<meta content="Yasin Ullah, Pakistan" name="author"/>
+<style>
         :root {
             --bg-color: #121212;
             --surface-color: #1e1e1e;
@@ -689,179 +685,171 @@
             }
         }
     </style>
-    <link href="manifest.json" rel="manifest" />
-    <link href="favicon.ico" rel="icon" type="image/x-icon" />
+<link href="manifest.json" rel="manifest"/>
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
 </head>
-
 <body class="">
-    <div class="container">
-        <div class="panel left-panel">
-            <div class="logo">
-                <svg viewbox="0 0 24 24">
-                    <path
-                        d="M15.5,12C18,12 20,14 20,16.5C20,17.38 19.75,18.21 19.31,18.9L22.39,22L21,23.39L17.88,20.32C17.19,20.75 16.38,21 15.5,21C13,21 11,19 11,16.5C11,14 13,12 15.5,12M15.5,14A2.5,2.5 0 0,0 13,16.5A2.5,2.5 0 0,0 15.5,19A2.5,2.5 0 0,0 18,16.5A2.5,2.5 0 0,0 15.5,14M10,4A4,4 0 0,1 14,8C14,8.91 13.69,9.75 13.18,10.43C12.33,10.16 11.39,10 10.5,10C7.25,10 4.69,11.41 3.5,13.5C4.86,11.53 7.5,10.04 10.5,10C10.5,10 10.5,10 10.5,10C10.5,10 10.5,10 10.5,10C10.5,10 10.5,10 10.5,10L10,11.5V13H2V11.5C2,9.5 6,8.5 10,8.5V4Z">
-                    </path>
-                </svg>
-                <span>AI Detector Pro</span>
-            </div>
-            <textarea dir="auto" id="text-input"
-                placeholder="Paste your text here to analyze for AI-generated content..."></textarea>
-            <div class="button-group">
-                <button class="btn btn-primary" id="check-btn">Check Text</button>
-                <button class="btn btn-secondary" id="clear-btn">Clear</button>
-                <button class="btn btn-secondary" id="example-btn">Load Example</button>
-                <button class="btn btn-secondary btn-copy-result" disabled="" id="copy-btn">Copy Result</button>
-            </div>
-            <div style="display: none !important;">
-                <div class="disclaimer" id="disclaimer" style="display: none;">
+<div class="container">
+<div class="panel left-panel">
+<div class="logo">
+<svg viewbox="0 0 24 24">
+<path d="M15.5,12C18,12 20,14 20,16.5C20,17.38 19.75,18.21 19.31,18.9L22.39,22L21,23.39L17.88,20.32C17.19,20.75 16.38,21 15.5,21C13,21 11,19 11,16.5C11,14 13,12 15.5,12M15.5,14A2.5,2.5 0 0,0 13,16.5A2.5,2.5 0 0,0 15.5,19A2.5,2.5 0 0,0 18,16.5A2.5,2.5 0 0,0 15.5,14M10,4A4,4 0 0,1 14,8C14,8.91 13.69,9.75 13.18,10.43C12.33,10.16 11.39,10 10.5,10C7.25,10 4.69,11.41 3.5,13.5C4.86,11.53 7.5,10.04 10.5,10C10.5,10 10.5,10 10.5,10C10.5,10 10.5,10 10.5,10C10.5,10 10.5,10 10.5,10L10,11.5V13H2V11.5C2,9.5 6,8.5 10,8.5V4Z">
+</path>
+</svg>
+<span>AI Detector Pro</span>
+</div>
+<textarea dir="auto" id="text-input" placeholder="Paste your text here to analyze for AI-generated content..."></textarea>
+<div class="button-group">
+<button class="btn btn-primary" id="check-btn">Check Text</button>
+<button class="btn btn-secondary" id="clear-btn">Clear</button>
+<button class="btn btn-secondary" id="example-btn">Load Example</button>
+<button class="btn btn-secondary btn-copy-result" disabled="" id="copy-btn">Copy Result</button>
+</div>
+<div style="display: none !important;">
+<div class="disclaimer" id="disclaimer" style="display: none;">
                     This app is for demonstration &amp; entertainment purposes only. Results are simulated.
                     <span class="disclaimer-close" id="disclaimer-close">×</span>
-                </div>
-            </div>
-        </div>
-        <div class="panel right-panel">
-            <div class="results-placeholder" id="results-placeholder">
-                <svg viewbox="0 0 24 24">
-                    <path
-                        d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M9.29,16.29L5.71,12.71L7.12,11.29L9.29,13.46L16.88,5.88L18.29,7.29L9.29,16.29Z"
-                        fill="currentColor"></path>
-                </svg>
-                <p>Results will be displayed here after analysis.</p>
-            </div>
-            <div class="results-content" id="results-content">
-                <div class="results-grid">
-                    <div class="chart-container">
-                        <svg>
-                            <defs>
-                                <lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
-                                    <stop offset="0%" stop-color="#f44336"></stop>
-                                    <stop offset="50%" stop-color="#ff9800"></stop>
-                                    <stop offset="100%" stop-color="#ffeb3b"></stop>
-                                </lineargradient>
-                            </defs>
-                            <circle class="chart-bg" cx="90" cy="90" r="80"></circle>
-                            <circle class="chart-bar" cx="90" cy="90" id="chart-bar" r="80"></circle>
-                        </svg>
-                        <div class="chart-label">
-                            <div class="chart-percentage" id="chart-percentage">0<span>%</span></div>
-                            <div class="chart-text">AI Generated</div>
-                        </div>
-                    </div>
-                    <div class="summary-card">
-                        <h3>Analysis Summary</h3>
-                        <p id="summary-reason">The text appears to be human-written based on initial analysis.</p>
-                        <div class="confidence-bar">
-                            <div class="confidence-marker" id="confidence-marker" style="left: 10%;"></div>
-                        </div>
-                        <div class="confidence-labels">
-                            <span>Human</span>
-                            <span>Mixed</span>
-                            <span>Likely AI</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="matched-rules">
-                    <h3>Detection Details</h3>
-                    <div id="matched-rules-list">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="admin-overlay" id="admin-overlay">
-        <div class="admin-panel" id="admin-panel">
-            <div class="admin-header">
-                <h2>Admin Control Panel</h2>
-                <button class="admin-close" id="admin-close-btn">×</button>
-            </div>
-            <div class="admin-content">
-                <div class="admin-section">
-                    <h3>Detection Rules</h3>
-                    <div class="rules-list-container" id="rules-list-container">
-                    </div>
-                    <button class="btn btn-secondary" id="add-new-rule-btn" style="margin-top: 15px; width: 100%;">Add
+</div>
+</div>
+</div>
+<div class="panel right-panel">
+<div class="results-placeholder" id="results-placeholder">
+<svg viewbox="0 0 24 24">
+<path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M9.29,16.29L5.71,12.71L7.12,11.29L9.29,13.46L16.88,5.88L18.29,7.29L9.29,16.29Z" fill="currentColor"></path>
+</svg>
+<p>Results will be displayed here after analysis.</p>
+</div>
+<div class="results-content" id="results-content">
+<div class="results-grid">
+<div class="chart-container">
+<svg>
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#f44336"></stop>
+<stop offset="50%" stop-color="#ff9800"></stop>
+<stop offset="100%" stop-color="#ffeb3b"></stop>
+</lineargradient>
+</defs>
+<circle class="chart-bg" cx="90" cy="90" r="80"></circle>
+<circle class="chart-bar" cx="90" cy="90" id="chart-bar" r="80"></circle>
+</svg>
+<div class="chart-label">
+<div class="chart-percentage" id="chart-percentage">0<span>%</span></div>
+<div class="chart-text">AI Generated</div>
+</div>
+</div>
+<div class="summary-card">
+<h3>Analysis Summary</h3>
+<p id="summary-reason">The text appears to be human-written based on initial analysis.</p>
+<div class="confidence-bar">
+<div class="confidence-marker" id="confidence-marker" style="left: 10%;"></div>
+</div>
+<div class="confidence-labels">
+<span>Human</span>
+<span>Mixed</span>
+<span>Likely AI</span>
+</div>
+</div>
+</div>
+<div class="matched-rules">
+<h3>Detection Details</h3>
+<div id="matched-rules-list">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="admin-overlay" id="admin-overlay">
+<div class="admin-panel" id="admin-panel">
+<div class="admin-header">
+<h2>Admin Control Panel</h2>
+<button class="admin-close" id="admin-close-btn">×</button>
+</div>
+<div class="admin-content">
+<div class="admin-section">
+<h3>Detection Rules</h3>
+<div class="rules-list-container" id="rules-list-container">
+</div>
+<button class="btn btn-secondary" id="add-new-rule-btn" style="margin-top: 15px; width: 100%;">Add
                         New Rule</button>
-                </div>
-                <div class="admin-section">
-                    <h3 id="rule-editor-title">Rule Editor</h3>
-                    <form id="rule-form">
-                        <input id="rule-id" type="hidden" />
-                        <div class="form-group">
-                            <label for="rule-name">Rule Name</label>
-                            <input id="rule-name" required="" type="text" />
-                        </div>
-                        <div class="form-group">
-                            <label for="rule-regex">Regular Expression</label>
-                            <div class="regex-group">
-                                <input id="rule-regex" placeholder="e.g., \\b(phrase)\\b" required="" type="text" />
-                                <input id="rule-flags" placeholder="flags (gi)" type="text" />
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label>AI % Range (0-100)</label>
-                            <div class="range-group">
-                                <input id="rule-ai-min" max="100" min="0" required="" type="number" value="70" /> to
-                                <input id="rule-ai-max" max="100" min="0" required="" type="number" value="80" />
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="rule-priority">Priority</label>
-                            <input id="rule-priority" required="" type="number" value="50" />
-                        </div>
-                        <div class="form-group">
-                            <label for="rule-shortcut">Shortcut Key (Ctrl+Alt+Shift+Key)</label>
-                            <input id="rule-shortcut" maxlength="1" placeholder="e.g., A" type="text" />
-                        </div>
-                        <div class="form-group">
-                            <label for="rule-notes">Notes</label>
-                            <textarea id="rule-notes"></textarea>
-                        </div>
-                        <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
-                            <input checked="" id="rule-enabled" style="width: auto;" type="checkbox" />
-                            <label for="rule-enabled" style="margin-bottom: 0;">Enabled</label>
-                        </div>
-                        <div class="button-group">
-                            <button class="btn btn-primary" type="submit">Save Rule</button>
-                            <button class="btn btn-secondary" disabled="" id="delete-rule-btn"
-                                style="background-color: var(--error-color); color: white;"
-                                type="button">Delete</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="admin-section" style="grid-column: span 2;">
-                    <h3>Rule Tester</h3>
-                    <div class="form-group">
-                        <textarea id="rule-test-text" placeholder="Paste text here to test rules..."></textarea>
-                    </div>
-                    <button class="btn btn-secondary" id="test-rules-btn">Test Rules</button>
-                    <div id="test-results-container"></div>
-                </div>
-                <div class="admin-section" style="grid-column: span 2;">
-                    <h3>Data Management</h3>
-                    <div class="button-group">
-                        <button class="btn btn-secondary" id="export-rules-btn">Export Rules (JSON)</button>
-                        <button class="btn btn-secondary" id="import-rules-btn">Import Rules (JSON)</button>
-                        <button class="btn btn-secondary" id="clear-data-btn"
-                            style="background-color: var(--error-color); color: white;">Clear All Local Data</button>
-                        <input accept=".json" id="import-file-input" style="display: none;" type="file" />
-                    </div>
-                </div>
-            </div>
-            <div class="admin-footer">
-                <span>Deterministic results via cyrb53 hash of (text + rule ID).</span>
-                <span>Keyboard shortcuts are active when this panel is closed.</span>
-            </div>
-        </div>
-    </div>
-    <div id="toast-container"></div>
-    <div class="loading-overlay" id="loading-overlay">
-        <div class="loading-spinner"></div>
-        <div class="loading-status" id="loading-status">Starting analysis...</div>
-        <div class="loading-progress-bar">
-            <div class="loading-progress-inner" id="loading-progress-inner"></div>
-        </div>
-    </div>
-    <script>
+</div>
+<div class="admin-section">
+<h3 id="rule-editor-title">Rule Editor</h3>
+<form id="rule-form">
+<input id="rule-id" type="hidden"/>
+<div class="form-group">
+<label for="rule-name">Rule Name</label>
+<input id="rule-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="rule-regex">Regular Expression</label>
+<div class="regex-group">
+<input id="rule-regex" placeholder="e.g., \\b(phrase)\\b" required="" type="text"/>
+<input id="rule-flags" placeholder="flags (gi)" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label>AI % Range (0-100)</label>
+<div class="range-group">
+<input id="rule-ai-min" max="100" min="0" required="" type="number" value="70"/> to
+                                <input id="rule-ai-max" max="100" min="0" required="" type="number" value="80"/>
+</div>
+</div>
+<div class="form-group">
+<label for="rule-priority">Priority</label>
+<input id="rule-priority" required="" type="number" value="50"/>
+</div>
+<div class="form-group">
+<label for="rule-shortcut">Shortcut Key (Ctrl+Alt+Shift+Key)</label>
+<input id="rule-shortcut" maxlength="1" placeholder="e.g., A" type="text"/>
+</div>
+<div class="form-group">
+<label for="rule-notes">Notes</label>
+<textarea id="rule-notes"></textarea>
+</div>
+<div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+<input checked="" id="rule-enabled" style="width: auto;" type="checkbox"/>
+<label for="rule-enabled" style="margin-bottom: 0;">Enabled</label>
+</div>
+<div class="button-group">
+<button class="btn btn-primary" type="submit">Save Rule</button>
+<button class="btn btn-secondary" disabled="" id="delete-rule-btn" style="background-color: var(--error-color); color: white;" type="button">Delete</button>
+</div>
+</form>
+</div>
+<div class="admin-section" style="grid-column: span 2;">
+<h3>Rule Tester</h3>
+<div class="form-group">
+<textarea id="rule-test-text" placeholder="Paste text here to test rules..."></textarea>
+</div>
+<button class="btn btn-secondary" id="test-rules-btn">Test Rules</button>
+<div id="test-results-container"></div>
+</div>
+<div class="admin-section" style="grid-column: span 2;">
+<h3>Data Management</h3>
+<div class="button-group">
+<button class="btn btn-secondary" id="export-rules-btn">Export Rules (JSON)</button>
+<button class="btn btn-secondary" id="import-rules-btn">Import Rules (JSON)</button>
+<button class="btn btn-secondary" id="clear-data-btn" style="background-color: var(--error-color); color: white;">Clear All Local Data</button>
+<input accept=".json" id="import-file-input" style="display: none;" type="file"/>
+</div>
+</div>
+</div>
+<div class="admin-footer">
+<span>Deterministic results via cyrb53 hash of (text + rule ID).</span>
+<span>Keyboard shortcuts are active when this panel is closed.</span>
+</div>
+</div>
+</div>
+<div id="toast-container"></div>
+<div class="loading-overlay" id="loading-overlay">
+<div class="loading-spinner"></div>
+<div class="loading-status" id="loading-status">Starting analysis...</div>
+<div class="loading-progress-bar">
+<div class="loading-progress-inner" id="loading-progress-inner"></div>
+</div>
+</div>
+<script>
         (function () {
             'use strict';
             const DB_KEY = 'aiDetectorPro_YasinUllah';
@@ -1398,24 +1386,5 @@
         })();
     </script>
 
-    <script type="module">
-        import { Workbox } from 'https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-window.prod.mjs';
-
-        const swUrl = './sw.js';
-        const wb = new Workbox(swUrl);
-
-        wb.addEventListener('waiting', () => {
-            console.log('A new service worker is waiting to activate.');
-            wb.messageSW({ type: 'SKIP_WAITING' });
-        });
-
-        wb.addEventListener('controlling', () => {
-            console.log('The new service worker is now in control. Reloading page for updates...');
-            window.location.reload();
-        });
-
-        wb.register();
-    </script>
-</body>
-
+<script src="./pwa-register.js" type="module"></script></body>
 </html>
